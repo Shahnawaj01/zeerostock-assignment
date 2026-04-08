@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Inventory Search</title>
+<style>
+body{font-family:Arial;padding:20px}
+input,select{margin:5px;padding:8px}
+button{padding:8px 12px}
+#results p{background:#f3f3f3;padding:8px;border-radius:6px}
+</style>
+</head>
+
+<body>
+
+<h2>Inventory Search</h2>
+
+<input type="text" id="search" placeholder="Search product" />
+
+<select id="category">
+<option value="">All</option>
+<option value="Electronics">Electronics</option>
+<option value="Furniture">Furniture</option>
+<option value="Fashion">Fashion</option>
+</select>
+
+<input type="number" id="minPrice" placeholder="Min price">
+<input type="number" id="maxPrice" placeholder="Max price">
+
+<button onclick="search()">Search</button>
+
+<div id="results"></div>
+
+<script>
+async function search() {
+
+const q = document.getElementById("search").value;
+const category = document.getElementById("category").value;
+const minPrice = document.getElementById("minPrice").value;
+const maxPrice = document.getElementById("maxPrice").value;
+
+const res = await fetch(
+`http://localhost:3000/search?q=${q}&category=${category}&minPrice=${minPrice}&maxPrice=${maxPrice}`
+);
+
+const data = await res.json();
+
+if(data.length === 0){
+document.getElementById("results").innerHTML = "No results found";
+return;
+}
+
+document.getElementById("results").innerHTML =
+data.map(i => `<p>${i.product} - ₹${i.price}</p>`).join("");
+}
+</script>
+
+</body>
+</html>
